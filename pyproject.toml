@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "usgs-water-mcp"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["mcp", "httpx", "duckdb"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+usgs-water-mcp = "usgs_water_mcp.server:main"
+usgs-water-ingest = "usgs_water_mcp.ingest:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
